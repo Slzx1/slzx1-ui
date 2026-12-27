@@ -1,13 +1,13 @@
 /**
  * Origin-aware light/dark theme transition using the View Transitions API.
  *
- * - Pointer click: circular clip-path wave expanding directly from the button.
- * - Keyboard (`D`): soft full-page crossfade.
- * - `prefers-reduced-motion: reduce` or unsupported browsers: graceful fallback.
- *
- * Updates `document.documentElement.classList` synchronously inside the
- * `startViewTransition` callback (because `next-themes` applies the class in a
- * passive `useEffect`, which would otherwise miss the View Transition snapshot).
+ * Fixes mobile & desktop edge cases:
+ *  - Computes radius from the max of window/document/visualViewport dimensions
+ *    plus an overshoot margin so dynamic mobile toolbars never leave an exposed corner.
+ *  - Uses `fill: "forwards"` and a smooth symmetric ease so the ripple never
+ *    stalls near the edge or snaps on completion.
+ *  - Synchronously toggles `.dark` inside `startViewTransition` before
+ *    `next-themes` schedules its passive effect.
  */
 import { flushSync } from "react-dom"
 
@@ -44,10 +44,21 @@ export function transitionTheme(
   const root = document.documentElement
 
   if (origin) {
-    const endRadius = Math.hypot(
-      Math.max(origin.x, window.innerWidth - origin.x),
-      Math.max(origin.y, window.innerHeight - origin.y)
+    // Cover full snapshot including mobile dynamic browser chrome (lvh > innerHeight).
+    const vw = Math.max(
+      window.innerWidth,
+      root.clientWidth,
+      window.visualViewport?.width ?? 0
     )
+    const vh =
+      Math.max(
+        window.innerHeight,
+        root.clientHeight,
+        window.visualViewport?.height ?? 0
+      ) + 160
+    const dx = Math.max(origin.x, vw - origin.x)
+    const dy = Math.max(origin.y, vh - origin.y)
+    const endRadius = Math.ceil(Math.hypot(dx, dy) * 1.2) + 64
 
     root.dataset.themeTransition = "ripple"
 
@@ -63,8 +74,9 @@ export function transitionTheme(
             ],
           },
           {
-            duration: 420,
-            easing: "cubic-bezier(0.22, 1, 0.36, 1)",
+            duration: 380,
+            easing: "cubic-bezier(0.4, 0, 0.2, 1)",
+            fill: "forwards",
             pseudoElement: "::view-transition-new(root)",
           }
         )

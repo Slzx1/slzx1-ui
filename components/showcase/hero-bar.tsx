@@ -1,6 +1,7 @@
 "use client"
 
 import * as React from "react"
+import Link from "next/link"
 import { ArrowRightIcon, CheckIcon, CopyIcon, LayersIcon } from "lucide-react"
 import { toast } from "sonner"
 
@@ -51,6 +52,12 @@ export function ShowcaseHeader() {
               {item.label}
             </a>
           ))}
+          <Link
+            href="/demo"
+            className="rounded-control px-2.5 py-1.5 font-medium text-primary transition-colors duration-fast hover:bg-primary-container"
+          >
+            Demo 工作台
+          </Link>
         </nav>
 
         <div className="flex items-center gap-2">

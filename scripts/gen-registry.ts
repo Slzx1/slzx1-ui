@@ -168,6 +168,53 @@ const registry = {
       dependencies: ["class-variance-authority"],
       registryDependencies: [dep("label"), dep("separator")],
     }),
+
+    // ── P2 Reusable Blocks (copy & adapt) ──────────────────────────
+    {
+      name: "confirm-dialog",
+      type: "registry:block",
+      title: "Confirm Dialog & Undo Helper",
+      description: "Irreversible ConfirmDialog (right-aligned destructive CTA + loading) and runUndoable reversible undo-toast helper.",
+      dependencies: ["sonner"],
+      registryDependencies: [dep("button"), dep("dialog"), dep("sonner")],
+      files: [{ path: "components/blocks/confirm-dialog.tsx", type: "registry:component" }],
+    },
+    {
+      name: "command-menu",
+      type: "registry:block",
+      title: "Command Menu (⌘K)",
+      description: "Keyboard-first ⌘K command palette powered by cmdk with zero-lag arrow navigation.",
+      dependencies: ["cmdk", "lucide-react"],
+      registryDependencies: [dep("dialog"), dep("kbd")],
+      files: [{ path: "components/blocks/command-menu.tsx", type: "registry:component" }],
+    },
+    {
+      name: "app-shell",
+      type: "registry:block",
+      title: "App Shell",
+      description: "Collapsible desktop sidebar, mobile Sheet drawer, sticky header with ⌘K trigger, SeedColorPicker, and ThemeToggle.",
+      dependencies: ["lucide-react"],
+      registryDependencies: [dep("badge"), dep("button"), dep("kbd"), dep("sheet"), dep("theme")],
+      files: [{ path: "components/blocks/app-shell.tsx", type: "registry:component" }],
+    },
+    {
+      name: "data-table",
+      type: "registry:block",
+      title: "Data Table",
+      description: "TanStack Table with search, sorting, row selection + animated bulk action bar, pagination, and Loading/Empty/Error states.",
+      dependencies: ["@tanstack/react-table@^8", "lucide-react"],
+      registryDependencies: [dep("button"), dep("card"), dep("checkbox"), dep("empty"), dep("input"), dep("skeleton"), dep("motion")],
+      files: [{ path: "components/blocks/data-table.tsx", type: "registry:component" }],
+    },
+    {
+      name: "settings-form",
+      type: "registry:block",
+      title: "Settings Form",
+      description: "Validated settings form (react-hook-form + zod) with floating dirty-state save bar.",
+      dependencies: ["react-hook-form", "@hookform/resolvers", "zod", "sonner"],
+      registryDependencies: [dep("button"), dep("card"), dep("field"), dep("input"), dep("select"), dep("separator"), dep("switch"), dep("textarea"), dep("motion")],
+      files: [{ path: "components/blocks/settings-form.tsx", type: "registry:component" }],
+    },
   ],
 }
 

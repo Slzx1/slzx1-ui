@@ -238,6 +238,7 @@ html[data-theme-transition] *::after {
   transition-duration: 0s !important;
 }
 
+html[data-theme-transition="ripple"]::view-transition-group(root),
 html[data-theme-transition="ripple"]::view-transition-old(root),
 html[data-theme-transition="ripple"]::view-transition-new(root) {
   animation: none;

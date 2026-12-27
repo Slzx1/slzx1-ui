@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "confirm-dialog",
+  "title": "Confirm Dialog & Undo Helper",
+  "description": "Irreversible ConfirmDialog (right-aligned destructive CTA + loading) and runUndoable reversible undo-toast helper.",
+  "dependencies": [
+    "sonner"
+  ],
+  "registryDependencies": [
+    "https://slzx1.github.io/slzx1-ui/r/button.json",
+    "https://slzx1.github.io/slzx1-ui/r/dialog.json",
+    "https://slzx1.github.io/slzx1-ui/r/sonner.json"
+  ],
+  "files": [
+    {
+      "path": "components/blocks/confirm-dialog.tsx",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\nimport { toast } from \"sonner\"\n\nimport { Button } from \"@/components/ui/button\"\nimport {\n  Dialog,\n  DialogClose,\n  DialogContent,\n  DialogDescription,\n  DialogFooter,\n  DialogHeader,\n  DialogTitle,\n} from \"@/components/ui/dialog\"\n\nexport interface ConfirmDialogProps {\n  open: boolean\n  onOpenChange: (open: boolean) => void\n  title: string\n  description: string\n  confirmLabel?: string\n  cancelLabel?: string\n  /** Destructive by default; switch to \"default\" for non-destructive confirms. */\n  intent?: \"destructive\" | \"default\"\n  onConfirm: () => void | Promise<void>\n}\n\n/**\n * Irreversible action confirmation modal.\n * Follows slzx1-ui rules: Cancel on left, Confirm on right, built-in loading state.\n */\nexport function ConfirmDialog({\n  open,\n  onOpenChange,\n  title,\n  description,\n  confirmLabel = \"确认\",\n  cancelLabel = \"取消\",\n  intent = \"destructive\",\n  onConfirm,\n}: ConfirmDialogProps) {\n  const [pending, setPending] = React.useState(false)\n\n  async function handleConfirm() {\n    try {\n      setPending(true)\n      await onConfirm()\n      onOpenChange(false)\n    } finally {\n      setPending(false)\n    }\n  }\n\n  return (\n    <Dialog open={open} onOpenChange={(next) => !pending && onOpenChange(next)}>\n      <DialogContent>\n        <DialogHeader>\n          <DialogTitle>{title}</DialogTitle>\n          <DialogDescription>{description}</DialogDescription>\n        </DialogHeader>\n        <DialogFooter>\n          <DialogClose asChild>\n            <Button variant=\"outline\" disabled={pending}>\n              {cancelLabel}\n            </Button>\n          </DialogClose>\n          <Button\n            variant={intent === \"destructive\" ? \"destructive\" : \"default\"}\n            loading={pending}\n            onClick={handleConfirm}\n          >\n            {confirmLabel}\n          </Button>\n        </DialogFooter>\n      </DialogContent>\n    </Dialog>\n  )\n}\n\n/**\n * Reversible action helper: executes immediately and provides a one-click Undo toast.\n */\nexport function runUndoable({\n  message,\n  description,\n  undoLabel = \"撤销\",\n  onCommit,\n  onUndo,\n}: {\n  message: string\n  description?: string\n  undoLabel?: string\n  onCommit: () => void\n  onUndo: () => void\n}) {\n  onCommit()\n  toast(message, {\n    description,\n    action: {\n      label: undoLabel,\n      onClick: () => {\n        onUndo()\n        toast.success(\"已撤销\")\n      },\n    },\n  })\n}\n",
+      "type": "registry:component"
+    }
+  ],
+  "type": "registry:block"
+}

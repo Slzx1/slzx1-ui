@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "command-menu",
+  "title": "Command Menu (⌘K)",
+  "description": "Keyboard-first ⌘K command palette powered by cmdk with zero-lag arrow navigation.",
+  "dependencies": [
+    "cmdk",
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "https://slzx1.github.io/slzx1-ui/r/dialog.json",
+    "https://slzx1.github.io/slzx1-ui/r/kbd.json"
+  ],
+  "files": [
+    {
+      "path": "components/blocks/command-menu.tsx",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\nimport { Command } from \"cmdk\"\nimport { SearchIcon } from \"lucide-react\"\n\nimport { Dialog, DialogContent, DialogTitle } from \"@/components/ui/dialog\"\nimport { Kbd } from \"@/components/ui/kbd\"\nimport { cn } from \"@/lib/utils\"\n\nexport interface CommandAction {\n  id: string\n  label: string\n  keywords?: string[]\n  icon?: React.ReactNode\n  shortcut?: string\n  onSelect: () => void\n}\n\nexport interface CommandGroupItem {\n  heading: string\n  items: CommandAction[]\n}\n\nexport interface CommandMenuProps {\n  open: boolean\n  onOpenChange: (open: boolean) => void\n  groups: CommandGroupItem[]\n  placeholder?: string\n  emptyLabel?: string\n}\n\n/**\n * ⌘K command palette.\n * Follows Emil Kowalski's rule: zero transition lag on keyboard arrow selection\n * so high-frequency navigation feels instantaneous.\n */\nexport function CommandMenu({\n  open,\n  onOpenChange,\n  groups,\n  placeholder = \"输入命令或搜索…\",\n  emptyLabel = \"没有匹配的操作\",\n}: CommandMenuProps) {\n  React.useEffect(() => {\n    function onKeyDown(e: KeyboardEvent) {\n      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === \"k\") {\n        e.preventDefault()\n        onOpenChange(!open)\n      }\n    }\n    window.addEventListener(\"keydown\", onKeyDown)\n    return () => window.removeEventListener(\"keydown\", onKeyDown)\n  }, [open, onOpenChange])\n\n  return (\n    <Dialog open={open} onOpenChange={onOpenChange}>\n      <DialogContent\n        showCloseButton={false}\n        className=\"max-w-lg gap-0 overflow-hidden p-0\"\n      >\n        <DialogTitle className=\"sr-only\">命令面板</DialogTitle>\n        <Command className=\"flex flex-col bg-popover text-popover-foreground\">\n          <div className=\"flex items-center gap-2.5 border-b border-border px-4 py-3\">\n            <SearchIcon className=\"size-4 shrink-0 text-muted-foreground\" />\n            <Command.Input\n              placeholder={placeholder}\n              className=\"flex-1 bg-transparent text-sm text-foreground outline-none placeholder:text-muted-foreground\"\n            />\n            <Kbd>Esc</Kbd>\n          </div>\n\n          <Command.List className=\"max-h-72 overflow-y-auto p-1.5\">\n            <Command.Empty className=\"py-8 text-center text-sm text-muted-foreground\">\n              {emptyLabel}\n            </Command.Empty>\n\n            {groups.map((group) => (\n              <Command.Group\n                key={group.heading}\n                heading={group.heading}\n                className=\"mb-1.5 last:mb-0 [&_[cmdk-group-heading]]:px-2.5 [&_[cmdk-group-heading]]:py-1.5 [&_[cmdk-group-heading]]:text-xs [&_[cmdk-group-heading]]:font-medium [&_[cmdk-group-heading]]:text-muted-foreground\"\n              >\n                {group.items.map((item) => (\n                  <Command.Item\n                    key={item.id}\n                    value={`${item.label} ${item.keywords?.join(\" \") ?? \"\"}`}\n                    onSelect={() => {\n                      onOpenChange(false)\n                      item.onSelect()\n                    }}\n                    className={cn(\n                      \"flex cursor-default items-center gap-2.5 rounded-control px-2.5 py-2 text-sm outline-none select-none\",\n                      \"data-[selected=true]:bg-accent data-[selected=true]:text-accent-foreground\",\n                      \"[&_svg]:size-4 [&_svg]:shrink-0 [&_svg]:text-muted-foreground data-[selected=true]:[&_svg]:text-foreground\"\n                    )}\n                  >\n                    {item.icon}\n                    <span className=\"flex-1 truncate\">{item.label}</span>\n                    {item.shortcut && <Kbd>{item.shortcut}</Kbd>}\n                  </Command.Item>\n                ))}\n              </Command.Group>\n            ))}\n          </Command.List>\n        </Command>\n      </DialogContent>\n    </Dialog>\n  )\n}\n",
+      "type": "registry:component"
+    }
+  ],
+  "type": "registry:block"
+}

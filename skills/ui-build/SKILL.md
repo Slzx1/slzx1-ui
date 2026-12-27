@@ -70,6 +70,8 @@ Then install only what the task needs:
 npx shadcn@latest add @slzx1/theme @slzx1/providers
 npx shadcn@latest add @slzx1/button @slzx1/card @slzx1/input @slzx1/dialog
 npx shadcn@latest add @slzx1/motion
+# Ready-to-adapt full blocks:
+npx shadcn@latest add @slzx1/app-shell @slzx1/data-table @slzx1/settings-form @slzx1/command-menu @slzx1/confirm-dialog
 ```
 
 ### Changing the Brand / Seed Color
@@ -77,10 +79,15 @@ npx shadcn@latest add @slzx1/motion
 - **Build-time (default)**: edit `theme.config.json` or run `npm run theme -- --seed "#0F766E" --variant crisp` to regenerate `app/theme.css`.
 - **Runtime (optional)**: wrap root with `<SeedThemeProvider>` (in `@slzx1/providers`) and mount `<SeedColorPicker />` once in the header.
 
-## 4. Component & Pattern Decision Table
+## 4. Component, Block & Pattern Decision Table
 
 | Need | Use | Do NOT use |
 |---|---|---|
+| Full app layout (sidebar + sticky bar + mobile drawer) | `@slzx1/app-shell` (`<AppShell>`) | Hand-rolled ad-hoc sidebars |
+| Searchable / sortable / paginated table with bulk actions | `@slzx1/data-table` (`<DataTable>`) | Raw `<table>` missing loading/empty/error states |
+| Validated settings page with dirty-state save bar | `@slzx1/settings-form` (`<SettingsForm>`) | Unvalidated form with always-enabled save button |
+| `⌘K` keyboard command palette | `@slzx1/command-menu` (`<CommandMenu>`) | Animated menu with sluggish arrow-key lag |
+| Irreversible confirm / reversible undo action | `@slzx1/confirm-dialog` (`<ConfirmDialog>` / `runUndoable`) | `window.confirm` or unguarded delete |
 | Primary CTA (max 1 per area) | `<Button variant="default">` (tactile gradient + primary shadow) | Multiple solid primaries side-by-side |
 | Secondary clickable action | `<Button variant="outline">` (raised white/dark cap) | Flat borderless text button where affordance is unclear |
 | Async form submit | `<Button loading={isPending}>` | Separate spinner beside button |

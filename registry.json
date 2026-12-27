@@ -633,6 +633,122 @@
           "type": "registry:ui"
         }
       ]
+    },
+    {
+      "name": "confirm-dialog",
+      "type": "registry:block",
+      "title": "Confirm Dialog & Undo Helper",
+      "description": "Irreversible ConfirmDialog (right-aligned destructive CTA + loading) and runUndoable reversible undo-toast helper.",
+      "dependencies": [
+        "sonner"
+      ],
+      "registryDependencies": [
+        "https://slzx1.github.io/slzx1-ui/r/button.json",
+        "https://slzx1.github.io/slzx1-ui/r/dialog.json",
+        "https://slzx1.github.io/slzx1-ui/r/sonner.json"
+      ],
+      "files": [
+        {
+          "path": "components/blocks/confirm-dialog.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "command-menu",
+      "type": "registry:block",
+      "title": "Command Menu (⌘K)",
+      "description": "Keyboard-first ⌘K command palette powered by cmdk with zero-lag arrow navigation.",
+      "dependencies": [
+        "cmdk",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://slzx1.github.io/slzx1-ui/r/dialog.json",
+        "https://slzx1.github.io/slzx1-ui/r/kbd.json"
+      ],
+      "files": [
+        {
+          "path": "components/blocks/command-menu.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "app-shell",
+      "type": "registry:block",
+      "title": "App Shell",
+      "description": "Collapsible desktop sidebar, mobile Sheet drawer, sticky header with ⌘K trigger, SeedColorPicker, and ThemeToggle.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://slzx1.github.io/slzx1-ui/r/badge.json",
+        "https://slzx1.github.io/slzx1-ui/r/button.json",
+        "https://slzx1.github.io/slzx1-ui/r/kbd.json",
+        "https://slzx1.github.io/slzx1-ui/r/sheet.json",
+        "https://slzx1.github.io/slzx1-ui/r/theme.json"
+      ],
+      "files": [
+        {
+          "path": "components/blocks/app-shell.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "data-table",
+      "type": "registry:block",
+      "title": "Data Table",
+      "description": "TanStack Table with search, sorting, row selection + animated bulk action bar, pagination, and Loading/Empty/Error states.",
+      "dependencies": [
+        "@tanstack/react-table@^8",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://slzx1.github.io/slzx1-ui/r/button.json",
+        "https://slzx1.github.io/slzx1-ui/r/card.json",
+        "https://slzx1.github.io/slzx1-ui/r/checkbox.json",
+        "https://slzx1.github.io/slzx1-ui/r/empty.json",
+        "https://slzx1.github.io/slzx1-ui/r/input.json",
+        "https://slzx1.github.io/slzx1-ui/r/skeleton.json",
+        "https://slzx1.github.io/slzx1-ui/r/motion.json"
+      ],
+      "files": [
+        {
+          "path": "components/blocks/data-table.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "settings-form",
+      "type": "registry:block",
+      "title": "Settings Form",
+      "description": "Validated settings form (react-hook-form + zod) with floating dirty-state save bar.",
+      "dependencies": [
+        "react-hook-form",
+        "@hookform/resolvers",
+        "zod",
+        "sonner"
+      ],
+      "registryDependencies": [
+        "https://slzx1.github.io/slzx1-ui/r/button.json",
+        "https://slzx1.github.io/slzx1-ui/r/card.json",
+        "https://slzx1.github.io/slzx1-ui/r/field.json",
+        "https://slzx1.github.io/slzx1-ui/r/input.json",
+        "https://slzx1.github.io/slzx1-ui/r/select.json",
+        "https://slzx1.github.io/slzx1-ui/r/separator.json",
+        "https://slzx1.github.io/slzx1-ui/r/switch.json",
+        "https://slzx1.github.io/slzx1-ui/r/textarea.json",
+        "https://slzx1.github.io/slzx1-ui/r/motion.json"
+      ],
+      "files": [
+        {
+          "path": "components/blocks/settings-form.tsx",
+          "type": "registry:component"
+        }
+      ]
     }
   ]
 }

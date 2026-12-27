@@ -25,10 +25,10 @@ export function ThemeToggle() {
 
   function handleToggle(e: React.MouseEvent<HTMLButtonElement>) {
     const rect = e.currentTarget.getBoundingClientRect()
-    const origin =
-      e.clientX === 0 && e.clientY === 0
-        ? { x: rect.left + rect.width / 2, y: rect.top + rect.height / 2 }
-        : { x: e.clientX, y: e.clientY }
+    const origin = {
+      x: rect.left + rect.width / 2,
+      y: rect.top + rect.height / 2,
+    }
 
     transitionTheme(isDark ? "light" : "dark", setTheme, origin)
   }
