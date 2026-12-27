@@ -65,13 +65,14 @@ const registry = {
     {
       name: "theme",
       type: "registry:theme",
-      title: "M3 Dynamic Theme",
-      description: `M3 seed-color palette (${generatedTheme.seed}, ${generatedTheme.variant}) mapped to shadcn semantic tokens, plus runtime SeedThemeProvider and SeedColorPicker.`,
-      dependencies: ["@material/material-color-utilities", "lucide-react", "next-themes"],
-      registryDependencies: [dep("button"), dep("input"), dep("label"), dep("popover"), dep("select"), dep("tooltip"), dep("kbd")],
+      title: "Dynamic Theme & View Transition",
+      description: `HCT dynamic seed-color palette (${generatedTheme.seed}, ${generatedTheme.variant}) mapped to shadcn semantic tokens, plus SeedThemeProvider, SeedColorPicker, and origin-aware View Transition ThemeToggle.`,
+      dependencies: ["@material/material-color-utilities", "lucide-react", "motion", "next-themes"],
+      registryDependencies: [dep("button"), dep("input"), dep("label"), dep("popover"), dep("select"), dep("tooltip"), dep("kbd"), dep("motion")],
       cssVars: themeCssVars,
       files: [
         { path: "lib/m3-theme.ts", type: "registry:lib" },
+        { path: "lib/theme-transition.ts", type: "registry:lib" },
         { path: "components/theme/seed-theme-provider.tsx", type: "registry:component" },
         { path: "components/theme/seed-color-picker.tsx", type: "registry:component" },
         { path: "components/theme/theme-toggle.tsx", type: "registry:component" },

@@ -34,10 +34,11 @@ Every screen and interaction must serve the **four-step expression loop**:
 When rules conflict, follow this order (highest first):
 
 1. **Core Philosophy** (Section 0 above) & **Personal Overrides** — [references/overrides.md](references/overrides.md)
-2. **`@slzx1` registry code** — `components/ui/`, `components/motion/`, `components/theme/`, `lib/`
-3. **Visual aesthetic** — Refined Tactile 2.5D (Apple / Craft / Clerk-style top-down light, crisp neutrals, subtle micro-gradients + contact shadows — **NOT** Material You's flat pastel look)
-4. **Component taxonomy** — Shopify Polaris (Foundations → Components → Patterns; concise action labels)
-5. **Color math & motion taxonomy** — Material Design 3 (borrow **only** HCT dynamic seed-color math and motion transition taxonomy, never Google's flat pastel appearance)
+2. **Design Principles & Good/Bad Craft Manual** — [references/principles.md](references/principles.md) *(Don Norman, Gestalt, Tufte Data-Ink, Laws of UX, Rauno, Emil, Apple HIG, Refactoring UI — mapped directly onto our 4-step loop)*
+3. **`@slzx1` registry code** — `components/ui/`, `components/motion/`, `components/theme/`, `lib/`
+4. **Visual aesthetic** — Refined Tactile 2.5D (Apple / Craft / Clerk-style top-down light, crisp neutrals, subtle micro-gradients + contact shadows — **NOT** Material You's flat pastel look)
+5. **Component taxonomy** — Shopify Polaris (Foundations → Components → Patterns; concise action labels)
+6. **Color math & motion taxonomy** — Material Design 3 (borrow **only** HCT dynamic seed-color math and motion transition taxonomy, never Google's flat pastel appearance)
 
 ## 2. Non-Negotiable Rules (MUST / MUST NOT)
 

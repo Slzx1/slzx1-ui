@@ -231,6 +231,33 @@
   }
 }
 
+/* ── View Transitions for Light/Dark Theme Switching ───────────────── */
+html[data-theme-transition] *,
+html[data-theme-transition] *::before,
+html[data-theme-transition] *::after {
+  transition-duration: 0s !important;
+}
+
+html[data-theme-transition="ripple"]::view-transition-old(root),
+html[data-theme-transition="ripple"]::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+html[data-theme-transition="ripple"]::view-transition-old(root) {
+  z-index: 1;
+}
+
+html[data-theme-transition="ripple"]::view-transition-new(root) {
+  z-index: 9999;
+}
+
+html[data-theme-transition="fade"]::view-transition-old(root),
+html[data-theme-transition="fade"]::view-transition-new(root) {
+  animation-duration: var(--duration-base);
+  animation-timing-function: var(--ease-standard);
+}
+
 /* Reduced motion: keep opacity fades, drop transforms & movement. */
 @media (prefers-reduced-motion: reduce) {
   *,

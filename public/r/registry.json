@@ -6,11 +6,12 @@
     {
       "name": "theme",
       "type": "registry:theme",
-      "title": "M3 Dynamic Theme",
-      "description": "M3 seed-color palette (#4F6BED, crisp) mapped to shadcn semantic tokens, plus runtime SeedThemeProvider and SeedColorPicker.",
+      "title": "Dynamic Theme & View Transition",
+      "description": "HCT dynamic seed-color palette (#4F6BED, crisp) mapped to shadcn semantic tokens, plus SeedThemeProvider, SeedColorPicker, and origin-aware View Transition ThemeToggle.",
       "dependencies": [
         "@material/material-color-utilities",
         "lucide-react",
+        "motion",
         "next-themes"
       ],
       "registryDependencies": [
@@ -20,7 +21,8 @@
         "https://slzx1.github.io/slzx1-ui/r/popover.json",
         "https://slzx1.github.io/slzx1-ui/r/select.json",
         "https://slzx1.github.io/slzx1-ui/r/tooltip.json",
-        "https://slzx1.github.io/slzx1-ui/r/kbd.json"
+        "https://slzx1.github.io/slzx1-ui/r/kbd.json",
+        "https://slzx1.github.io/slzx1-ui/r/motion.json"
       ],
       "cssVars": {
         "theme": {
@@ -185,6 +187,10 @@
       "files": [
         {
           "path": "lib/m3-theme.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "lib/theme-transition.ts",
           "type": "registry:lib"
         },
         {
