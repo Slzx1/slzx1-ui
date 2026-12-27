@@ -1,0 +1,11 @@
+{
+  "$comment": "Single source of truth for the color theme. Edit, then run `npm run theme`.",
+  "seed": "#4F6BED",
+  "variant": "tonal-spot",
+  "contrast": 0,
+  "status": {
+    "success": "#2E9D5B",
+    "warning": "#D9932B",
+    "info": "#2F80ED"
+  }
+}

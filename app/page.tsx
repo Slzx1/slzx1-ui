@@ -1,19 +1,29 @@
-import { Button } from "@/components/ui/button"
+import { ComponentsSection } from "@/components/showcase/components-section"
+import { FoundationsSection } from "@/components/showcase/foundations-section"
+import { ShowcaseHeader, ShowcaseHero } from "@/components/showcase/hero-bar"
+import { MotionSection } from "@/components/showcase/motion-section"
+import { Separator } from "@/components/ui/separator"
 
-export default function Page() {
+export default function ShowcasePage() {
   return (
-    <div className="flex min-h-svh p-6">
-      <div className="flex max-w-md min-w-0 flex-col gap-4 text-sm leading-loose">
-        <div>
-          <h1 className="font-medium">Project ready!</h1>
-          <p>You may now add components and start building.</p>
-          <p>We&apos;ve already added the button component for you.</p>
-          <Button className="mt-2">Button</Button>
+    <div className="min-h-screen bg-background text-foreground">
+      <ShowcaseHeader />
+
+      <main className="mx-auto max-w-5xl space-y-14 px-6 py-10">
+        <ShowcaseHero />
+        <FoundationsSection />
+        <Separator />
+        <ComponentsSection />
+        <Separator />
+        <MotionSection />
+      </main>
+
+      <footer className="border-t border-border bg-surface-container-low/50 py-8">
+        <div className="mx-auto flex max-w-5xl flex-col items-center justify-between gap-2 px-6 text-xs text-muted-foreground sm:flex-row">
+          <span>slzx1-ui · Foundations / Components / Motion</span>
+          <span>按 D 键切换亮暗色 · 顶部可实时更换种子色</span>
         </div>
-        <div className="font-mono text-xs text-muted-foreground">
-          (Press <kbd>d</kbd> to toggle dark mode)
-        </div>
-      </div>
+      </footer>
     </div>
   )
 }

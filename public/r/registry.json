@@ -1,0 +1,628 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "name": "slzx1-ui",
+  "homepage": "https://slzx1.github.io/slzx1-ui",
+  "items": [
+    {
+      "name": "theme",
+      "type": "registry:theme",
+      "title": "M3 Dynamic Theme",
+      "description": "M3 seed-color palette (#4F6BED, tonal-spot) mapped to shadcn semantic tokens, plus runtime SeedThemeProvider and SeedColorPicker.",
+      "dependencies": [
+        "@material/material-color-utilities",
+        "lucide-react",
+        "next-themes"
+      ],
+      "registryDependencies": [
+        "https://slzx1.github.io/slzx1-ui/r/button.json",
+        "https://slzx1.github.io/slzx1-ui/r/input.json",
+        "https://slzx1.github.io/slzx1-ui/r/label.json",
+        "https://slzx1.github.io/slzx1-ui/r/popover.json",
+        "https://slzx1.github.io/slzx1-ui/r/select.json",
+        "https://slzx1.github.io/slzx1-ui/r/tooltip.json",
+        "https://slzx1.github.io/slzx1-ui/r/kbd.json"
+      ],
+      "cssVars": {
+        "theme": {
+          "--radius": "8px",
+          "--radius-sm": "4px",
+          "--radius-md": "6px",
+          "--radius-lg": "8px",
+          "--radius-xl": "12px",
+          "--radius-control": "6px",
+          "--radius-card": "8px",
+          "--radius-overlay": "12px",
+          "--ease-standard": "cubic-bezier(0.2, 0, 0, 1)",
+          "--ease-emphasized-decelerate": "cubic-bezier(0.05, 0.7, 0.1, 1)",
+          "--ease-emphasized-accelerate": "cubic-bezier(0.3, 0, 0.8, 0.15)",
+          "--duration-fast": "150ms",
+          "--duration-base": "250ms",
+          "--duration-slow": "400ms"
+        },
+        "light": {
+          "background": "#f5f2fa",
+          "foreground": "#1b1b21",
+          "card": "#ffffff",
+          "card-foreground": "#1b1b21",
+          "popover": "#ffffff",
+          "popover-foreground": "#1b1b21",
+          "primary": "#505b92",
+          "primary-foreground": "#ffffff",
+          "secondary": "#dfe1f9",
+          "secondary-foreground": "#434659",
+          "muted": "#efedf4",
+          "muted-foreground": "#46464f",
+          "accent": "#e9e7ef",
+          "accent-foreground": "#1b1b21",
+          "destructive": "#ba1a1a",
+          "destructive-foreground": "#ffffff",
+          "border": "#e3e1e9",
+          "input": "#c6c5d0",
+          "ring": "#505b92",
+          "chart-1": "#505b92",
+          "chart-2": "#76546e",
+          "chart-3": "#5a5d72",
+          "chart-4": "#dee1ff",
+          "chart-5": "#ffd7f2",
+          "sidebar": "#efedf4",
+          "sidebar-foreground": "#1b1b21",
+          "sidebar-primary": "#505b92",
+          "sidebar-primary-foreground": "#ffffff",
+          "sidebar-accent": "#dfe1f9",
+          "sidebar-accent-foreground": "#434659",
+          "sidebar-border": "#c6c5d0",
+          "sidebar-ring": "#505b92",
+          "surface": "#fbf8ff",
+          "surface-dim": "#dbd9e0",
+          "surface-bright": "#fbf8ff",
+          "surface-container-lowest": "#ffffff",
+          "surface-container-low": "#f5f2fa",
+          "surface-container": "#efedf4",
+          "surface-container-high": "#e9e7ef",
+          "surface-container-highest": "#e3e1e9",
+          "primary-container": "#dee1ff",
+          "primary-container-foreground": "#384379",
+          "tertiary": "#76546e",
+          "tertiary-foreground": "#ffffff",
+          "tertiary-container": "#ffd7f2",
+          "tertiary-container-foreground": "#5c3c55",
+          "destructive-container": "#ffdad6",
+          "destructive-container-foreground": "#93000a",
+          "outline": "#767680",
+          "outline-variant": "#c6c5d0",
+          "inverse-surface": "#303036",
+          "inverse-foreground": "#f2f0f7",
+          "inverse-primary": "#b9c3ff",
+          "scrim": "#000000",
+          "shadow-color": "#000000",
+          "success": "#006c50",
+          "success-foreground": "#ffffff",
+          "success-container": "#80f8cb",
+          "success-container-foreground": "#002116",
+          "warning": "#924c00",
+          "warning-foreground": "#ffffff",
+          "warning-container": "#ffdcc4",
+          "warning-container-foreground": "#2f1500",
+          "info": "#1b57c9",
+          "info-foreground": "#ffffff",
+          "info-container": "#dae2ff",
+          "info-container-foreground": "#001848"
+        },
+        "dark": {
+          "background": "#121318",
+          "foreground": "#e3e1e9",
+          "card": "#1b1b21",
+          "card-foreground": "#e3e1e9",
+          "popover": "#1f1f25",
+          "popover-foreground": "#e3e1e9",
+          "primary": "#b9c3ff",
+          "primary-foreground": "#212c61",
+          "secondary": "#434659",
+          "secondary-foreground": "#dfe1f9",
+          "muted": "#292a2f",
+          "muted-foreground": "#c6c5d0",
+          "accent": "#34343a",
+          "accent-foreground": "#e3e1e9",
+          "destructive": "#ffb4ab",
+          "destructive-foreground": "#690005",
+          "border": "#34343a",
+          "input": "#46464f",
+          "ring": "#b9c3ff",
+          "chart-1": "#b9c3ff",
+          "chart-2": "#e5bad8",
+          "chart-3": "#c3c5dd",
+          "chart-4": "#b9c3ff",
+          "chart-5": "#e5bad8",
+          "sidebar": "#0d0e13",
+          "sidebar-foreground": "#e3e1e9",
+          "sidebar-primary": "#b9c3ff",
+          "sidebar-primary-foreground": "#212c61",
+          "sidebar-accent": "#434659",
+          "sidebar-accent-foreground": "#dfe1f9",
+          "sidebar-border": "#46464f",
+          "sidebar-ring": "#b9c3ff",
+          "surface": "#121318",
+          "surface-dim": "#121318",
+          "surface-bright": "#38393f",
+          "surface-container-lowest": "#0d0e13",
+          "surface-container-low": "#1b1b21",
+          "surface-container": "#1f1f25",
+          "surface-container-high": "#292a2f",
+          "surface-container-highest": "#34343a",
+          "primary-container": "#384379",
+          "primary-container-foreground": "#dee1ff",
+          "tertiary": "#e5bad8",
+          "tertiary-foreground": "#44263e",
+          "tertiary-container": "#5c3c55",
+          "tertiary-container-foreground": "#ffd7f2",
+          "destructive-container": "#93000a",
+          "destructive-container-foreground": "#ffdad6",
+          "outline": "#90909a",
+          "outline-variant": "#46464f",
+          "inverse-surface": "#e3e1e9",
+          "inverse-foreground": "#303036",
+          "inverse-primary": "#505b92",
+          "scrim": "#000000",
+          "shadow-color": "#000000",
+          "success": "#62dcb0",
+          "success-foreground": "#003828",
+          "success-container": "#00513b",
+          "success-container-foreground": "#80f8cb",
+          "warning": "#ffb77f",
+          "warning-foreground": "#4e2600",
+          "warning-container": "#6f3800",
+          "warning-container-foreground": "#ffdcc4",
+          "info": "#b2c5ff",
+          "info-foreground": "#002b73",
+          "info-container": "#0040a2",
+          "info-container-foreground": "#dae2ff"
+        }
+      },
+      "files": [
+        {
+          "path": "lib/m3-theme.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "components/theme/seed-theme-provider.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/theme/seed-color-picker.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/theme/theme-toggle.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "motion",
+      "type": "registry:component",
+      "title": "Motion Primitives",
+      "description": "M3-aligned motion presets (lib/motion.ts), MotionProvider (prefers-reduced-motion), Presence, Collapse, AnimatedList, NumberTicker, SharedPillGroup, SharedAxisSwitch, FadeThroughSwitch.",
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "lib/motion.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "components/motion/motion-provider.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/motion/presence.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/motion/collapse.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/motion/animated-list.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/motion/number-ticker.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/motion/shared-layout.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "providers",
+      "type": "registry:component",
+      "title": "Root Providers",
+      "description": "Complete app root provider stack: next-themes, SeedThemeProvider, MotionProvider, TooltipProvider, and Sonner Toaster.",
+      "dependencies": [
+        "next-themes"
+      ],
+      "registryDependencies": [
+        "https://slzx1.github.io/slzx1-ui/r/theme.json",
+        "https://slzx1.github.io/slzx1-ui/r/motion.json",
+        "https://slzx1.github.io/slzx1-ui/r/tooltip.json",
+        "https://slzx1.github.io/slzx1-ui/r/sonner.json"
+      ],
+      "files": [
+        {
+          "path": "components/theme-provider.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/providers.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "spinner",
+      "type": "registry:ui",
+      "title": "Spinner",
+      "description": "Accessible loading spinner icon.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "components/ui/spinner.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "button",
+      "type": "registry:ui",
+      "title": "Button",
+      "description": "Soft 36px button with M3 tonal, destructive-soft, and built-in loading prop.",
+      "dependencies": [
+        "class-variance-authority",
+        "radix-ui"
+      ],
+      "registryDependencies": [
+        "https://slzx1.github.io/slzx1-ui/r/spinner.json"
+      ],
+      "files": [
+        {
+          "path": "components/ui/button.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "badge",
+      "type": "registry:ui",
+      "title": "Badge",
+      "description": "Pill badge with harmonized M3 status variants (success, warning, info, destructive, tonal).",
+      "dependencies": [
+        "class-variance-authority",
+        "radix-ui"
+      ],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "components/ui/badge.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "card",
+      "type": "registry:ui",
+      "title": "Card",
+      "description": "Tonal card (default / tonal / outlined) with 8px radius and 20px padding.",
+      "dependencies": [
+        "class-variance-authority"
+      ],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "components/ui/card.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "input",
+      "type": "registry:ui",
+      "title": "Input",
+      "description": "36px form input with subtle tonal surface fill and focus/invalid states.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "components/ui/input.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "textarea",
+      "type": "registry:ui",
+      "title": "Textarea",
+      "description": "Auto-sizing textarea matching Input tokens.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "components/ui/textarea.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "label",
+      "type": "registry:ui",
+      "title": "Label",
+      "description": "Accessible form label.",
+      "dependencies": [
+        "radix-ui"
+      ],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "components/ui/label.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "separator",
+      "type": "registry:ui",
+      "title": "Separator",
+      "description": "Hairline horizontal/vertical divider.",
+      "dependencies": [
+        "radix-ui"
+      ],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "components/ui/separator.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "checkbox",
+      "type": "registry:ui",
+      "title": "Checkbox",
+      "description": "Accessible Radix checkbox with 4px radius and generous hit area.",
+      "dependencies": [
+        "radix-ui",
+        "lucide-react"
+      ],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "components/ui/checkbox.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "switch",
+      "type": "registry:ui",
+      "title": "Switch",
+      "description": "Pill toggle switch on the 4px grid with raised thumb.",
+      "dependencies": [
+        "radix-ui"
+      ],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "components/ui/switch.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "select",
+      "type": "registry:ui",
+      "title": "Select",
+      "description": "36px Radix select with popper positioning and overlay styling.",
+      "dependencies": [
+        "radix-ui",
+        "lucide-react"
+      ],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "components/ui/select.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "dialog",
+      "type": "registry:ui",
+      "title": "Dialog",
+      "description": "Modal dialog with 12px overlay radius, scrim blur, and tonal footer.",
+      "dependencies": [
+        "radix-ui",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://slzx1.github.io/slzx1-ui/r/button.json"
+      ],
+      "files": [
+        {
+          "path": "components/ui/dialog.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "sheet",
+      "type": "registry:ui",
+      "title": "Sheet",
+      "description": "Slide-over drawer with rounded inner edge and tonal footer.",
+      "dependencies": [
+        "radix-ui",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://slzx1.github.io/slzx1-ui/r/button.json"
+      ],
+      "files": [
+        {
+          "path": "components/ui/sheet.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "dropdown-menu",
+      "type": "registry:ui",
+      "title": "Dropdown Menu",
+      "description": "Action menu with keyboard navigation, shortcuts, and destructive items.",
+      "dependencies": [
+        "radix-ui",
+        "lucide-react"
+      ],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "components/ui/dropdown-menu.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "popover",
+      "type": "registry:ui",
+      "title": "Popover",
+      "description": "Anchored floating panel with 12px overlay radius and soft shadow.",
+      "dependencies": [
+        "radix-ui"
+      ],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "components/ui/popover.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "tooltip",
+      "type": "registry:ui",
+      "title": "Tooltip",
+      "description": "M3 inverse-surface tooltip with 300ms default delay.",
+      "dependencies": [
+        "radix-ui"
+      ],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "components/ui/tooltip.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "tabs",
+      "type": "registry:ui",
+      "title": "Tabs",
+      "description": "Tonal segmented tabs and line navigation tabs.",
+      "dependencies": [
+        "class-variance-authority",
+        "radix-ui"
+      ],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "components/ui/tabs.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "sonner",
+      "type": "registry:ui",
+      "title": "Sonner Toast",
+      "description": "Toast notifications with harmonized status icons and undo action styling.",
+      "dependencies": [
+        "sonner",
+        "next-themes",
+        "lucide-react"
+      ],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "components/ui/sonner.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "skeleton",
+      "type": "registry:ui",
+      "title": "Skeleton",
+      "description": "Tonal loading placeholder.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "components/ui/skeleton.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "empty",
+      "type": "registry:ui",
+      "title": "Empty State",
+      "description": "Dashed tonal empty state with primary-container icon badge.",
+      "dependencies": [
+        "class-variance-authority"
+      ],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "components/ui/empty.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "kbd",
+      "type": "registry:ui",
+      "title": "Kbd",
+      "description": "Keyboard shortcut keycap compatible with inverse-surface tooltips.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "components/ui/kbd.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "field",
+      "type": "registry:ui",
+      "title": "Field",
+      "description": "Composable form field layout with label, description, and alert error.",
+      "dependencies": [
+        "class-variance-authority"
+      ],
+      "registryDependencies": [
+        "https://slzx1.github.io/slzx1-ui/r/label.json",
+        "https://slzx1.github.io/slzx1-ui/r/separator.json"
+      ],
+      "files": [
+        {
+          "path": "components/ui/field.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    }
+  ]
+}
