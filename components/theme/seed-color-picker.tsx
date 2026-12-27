@@ -10,7 +10,6 @@ import { Label } from "@/components/ui/label"
 import {
   Popover,
   PopoverContent,
-  PopoverDescription,
   PopoverHeader,
   PopoverTitle,
   PopoverTrigger,
@@ -36,13 +35,14 @@ const PRESETS = [
   { name: "紫藤", hex: "#7C5CE6" },
 ] as const
 
-const VARIANTS: { value: ThemeVariant; label: string; hint: string }[] = [
-  { value: "tonal-spot", label: "Tonal Spot（默认）", hint: "柔和平衡，M3 默认方案" },
-  { value: "neutral", label: "Neutral", hint: "低饱和，极简克制" },
-  { value: "vibrant", label: "Vibrant", hint: "更高饱和度，偏活泼" },
-  { value: "expressive", label: "Expressive", hint: "色相跳跃，更有表现力" },
-  { value: "fidelity", label: "Fidelity", hint: "尽量贴近种子原色" },
-  { value: "monochrome", label: "Monochrome", hint: "纯黑白灰单色" },
+const VARIANTS: { value: ThemeVariant; label: string }[] = [
+  { value: "crisp", label: "Crisp（干净中性 · 默认）" },
+  { value: "fidelity", label: "M3 Fidelity（高还原）" },
+  { value: "tonal-spot", label: "M3 Tonal Spot（柔和染底）" },
+  { value: "neutral", label: "M3 Neutral（极简低饱和）" },
+  { value: "vibrant", label: "M3 Vibrant（高饱和）" },
+  { value: "expressive", label: "M3 Expressive（撞色）" },
+  { value: "monochrome", label: "Monochrome（单色黑白）" },
 ]
 
 const HEX_RE = /^#[0-9a-fA-F]{6}$/
@@ -68,28 +68,23 @@ export function SeedColorPicker({ className }: { className?: string }) {
       <PopoverTrigger asChild>
         <Button variant="outline" size="sm" className={cn("gap-2", className)}>
           <span
-            className="size-3.5 rounded-full border border-outline-variant bg-primary"
+            className="size-3.5 rounded-full bg-tactile-primary shadow-raised ring-1 ring-black/15"
             aria-hidden="true"
           />
           <PaletteIcon className="size-3.5 text-muted-foreground" />
-          <span>动态取色</span>
+          <span>主题色</span>
         </Button>
       </PopoverTrigger>
       <PopoverContent align="end" className="w-80">
-        <PopoverHeader className="flex-row items-start justify-between gap-2">
-          <div className="flex flex-col gap-0.5">
-            <PopoverTitle>M3 动态主题色</PopoverTitle>
-            <PopoverDescription>
-              输入任意种子色，实时生成亮/暗全套语义色板。
-            </PopoverDescription>
-          </div>
+        <PopoverHeader className="flex-row items-center justify-between gap-2">
+          <PopoverTitle>种子取色</PopoverTitle>
           {seed && (
             <Button
               variant="ghost"
               size="icon-xs"
               onClick={reset}
-              title="恢复默认主题"
-              aria-label="恢复默认主题"
+              title="恢复默认"
+              aria-label="恢复默认"
             >
               <RotateCcwIcon />
             </Button>

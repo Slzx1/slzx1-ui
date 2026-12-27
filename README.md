@@ -1,12 +1,16 @@
 # slzx1-ui
 
-面向 AI Agent 与日常项目复用的个人 React / Next.js 设计系统：
+面向 AI Agent 与日常项目复用的个人 React / Next.js 设计系统。
 
-- **M3 动态取色**：提供 1 个种子色，通过 `@material/material-color-utilities`（HCT）自动生成亮/暗两套对比度达标的语义色板，并直接映射到 shadcn 变量名。
-- **柔和友好视觉**：色调层级（Tonal Elevation）区分表面、更宽松的留白、36px 默认控件高度、语义圆角（`6px / 8px / 12px`）、浮层专属柔影。
-- **shadcn 自定义 Registry（`@slzx1`）**：所有组件与动效原语可被任意项目通过 `npx shadcn add @slzx1/<name>` 直接拉取源码。
-- **M3 × Motion 动效原语**：统一三档时长（`150 / 250 / 400ms`，退场 `0.7×`）、可打断弹簧与减弱动效降级。
-- **Agent Skill**：`skills/ui-build/SKILL.md` 与 `references/overrides.md`，指导 AI 何时选用哪个组件以及必须遵守的规则。
+> **核心理念**：前端设计的目的，是用视觉向用户表达信息——遵循「**视觉理解 → 用户操作 → 动效过渡展现变化 → 结果呈现**」四步表达闭环；拒绝用补充性文字为设计找补，拒绝用多个冗余方式实现同一功能。
+
+## 核心特性
+
+- **精致微立体 2.5D（顶光 5 层纵深）**：凹槽输入（`Z -1`）、干净画布（`Z 0`）、抬升卡片（`Z +1`）、可下陷实体控件（`Z +2`）、浮层（`Z +3`）——靠光影与纵深直接传递“可点 / 可输入 / 已激活”。
+- **HCT 动态取色（借算法，不借外观）**：基于 `@material/material-color-utilities`，提供 1 个种子色自动生成亮/暗对比度达标的鲜明主色与协调状态色，同时保持干净纯中性画布（默认 `crisp`，也支持切换各种 M3 变体）。
+- **`@slzx1` shadcn 自定义 Registry**：所有组件、主题与动效原语通过 `npx shadcn@latest add @slzx1/<name>` 直接安装源码。
+- **M3 × Motion 动效原语**：三档时长（`150 / 250 / 400ms`，退场 `0.7×`）、可打断弹簧与 `prefers-reduced-motion` 自动降级。
+- **Agent Skill**：[skills/ui-build/SKILL.md](skills/ui-build/SKILL.md) 与 [overrides.md](skills/ui-build/references/overrides.md)。
 
 ## 本地运行
 
@@ -15,26 +19,22 @@ npm install
 npm run dev
 ```
 
-打开 Showcase 即可在页头实时切换种子色、M3 配色算法（Variant）与亮/暗色（快捷键 `D`）。
-
 ## 更换主题种子色（构建时）
 
 ```bash
-npm run theme -- --seed "#0F766E" --variant tonal-spot
+npm run theme -- --seed "#0F766E" --variant crisp
 ```
-
-会同步更新 `theme.config.json`、`app/theme.css` 与 `registry/theme.generated.json`。
 
 ## 构建 Registry 与静态站
 
 ```bash
 npm run registry:build   # 生成 public/r/*.json
-npm run build            # 静态导出到 out/（含 out/r/*.json）
+npm run build            # 静态导出到 out/
 ```
 
 ## 在其他 Next.js 项目中使用 `@slzx1`
 
-在目标项目的 `components.json` 中添加：
+在目标项目的 `components.json` 中配置：
 
 ```json
 {
@@ -44,7 +44,7 @@ npm run build            # 静态导出到 out/（含 out/r/*.json）
 }
 ```
 
-然后按需安装：
+按需安装：
 
 ```bash
 npx shadcn@latest add @slzx1/theme @slzx1/providers

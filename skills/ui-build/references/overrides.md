@@ -1,52 +1,58 @@
 # slzx1-ui · 个人覆写清单（Overrides）
 
-> 冲突优先级：**本清单** > `@slzx1` Registry 源码 > 视觉基底（柔和友好）> Polaris（组件选择与文案）> M3（动效分类与动态取色）。
-> 每条规则都写为可检查条款。
+> 最高原则：**前端设计的目的，是用视觉向用户表达信息**（视觉理解 → 操作 → 动效过渡展现变化 → 结果呈现）。
+> 两条红线：① 禁止用解释性文字代替视觉表达为设计找补；② 禁止不明确目的、用多个冗余方式实现同一功能。
+> 借 Google 的 **HCT 色彩数学** 与 **M3 动效分类**，**不借** Material You 的粉彩扁平外观。
 
-## 1. 配色与表面（M3 动态取色 → shadcn 语义变量）
+## 1. 配色策略（HCT 算法 × 干净中性画布）
 
-| 项 | 默认（shadcn Nova / Geist） | `@slzx1` 规则 | 理由 |
+| 项 | 默认（shadcn / M3 Tonal Spot） | `@slzx1` 规则 | 理由 |
 |---|---|---|---|
-| 色板来源 | 固定中性灰 + 手调 OKLCH | 单一种子色经 `@material/material-color-utilities`（HCT，`tonal-spot`）自动推导亮/暗全套变量 | 改一处种子色管全站，对比度由算法兜底 |
-| 页面与卡片区分 | 同白底 + 细灰框/阴影 | 亮色页底 `surface-container-low`、卡片 `surface-container-lowest`（白）；暗色卡片逐级抬亮 | 柔和友好风格：用色调层级代替重边框与硬阴影 |
-| 边框 | `outlineVariant` 偏明显 | 普通分割线用 `border`（`surface-container-highest`），仅表单输入框保留 `input`（`outlineVariant`） | 减少视觉噪音，同时保持可输入暗示 |
-| 状态色 | 仅 `destructive` | 补充 `success` / `warning` / `info` 及对应 `*-container`，并向种子色 `harmonize` | 状态徽章、Toast 图标与主色系和谐统一 |
-| Tooltip 配色 | `bg-foreground` | 使用 M3 `bg-inverse-surface text-inverse-foreground`，不带尖角箭头 | 视觉更轻、暗色下对比更稳 |
+| 中性画布 | M3 会给白底染粉紫/灰蓝 | 默认 `variant="crisp"`：中性画布与边框保持纯中性（chroma = 0），亮 `#f6f6f6` / 暗 `#131313` | 去掉谷歌粉彩感，衬托 2.5D 顶光层次与任何种子主色 |
+| 主色保真 | M3 Tonal Spot 会压灰主色 | 保留种子色鲜明彩度，并自动生成 `primary-top / primary / primary-bottom` 三个微渐变色阶（WCAG AA 对比度兜底） | 通透有质感，为顶光微立体按钮提供光源色阶 |
+| 状态色 | 仅 `destructive` | 补充 `success / warning / info / destructive` 及柔和 `*-container`，用 `Blend.harmonize` 向种子色微调 | 语义清晰且与任意种子色协调 |
 
-## 2. 尺寸、圆角与留白
+## 2. 类 2.5D 顶光纵深体系（Z-Axis Affordance）
 
-| 项 | 默认（shadcn Nova） | `@slzx1` 规则 | 理由 |
+| 层级 | Token / 样式 | 适用元素 | 视觉表达的含义 |
 |---|---|---|---|
-| 控件默认高度 | `h-8`（32px） | 默认 `h-9`（36px）；`xs: 28px / sm: 32px / lg: 40px` | 柔和友好、易于点击，适合通用 Web 工具 |
-| 语义圆角 | `rounded-lg` / 任意 `calc()` | 强制语义圆角：`rounded-control`（6px）/ `rounded-card`（8px）/ `rounded-overlay`（12px）/ `rounded-full` | 层级越高越圆，消灭魔法像素值 |
-| 卡片与弹层内边距 | 卡片 16px，Dialog 16px | 卡片默认 20px（`sm` 16px），Dialog / Sheet 24px | 更多留白、呼吸感更好 |
-| 阴影 | 卡片和浮层混用 `shadow-md` | 阴影只给浮层：`shadow-raised`（激活滑块/开关）、`shadow-overlay`（菜单/Popover/Toast）、`shadow-modal`（Dialog/Sheet）；卡片禁止加阴影 | 清晰区分“平面分组”与“浮动层” |
+| **Z -1（凹槽）** | `shadow-well`（顶部内阴影 + 底部微反光） | `Input`、`Textarea`、`TabsList` 轨道、`Switch` 轨道、`Card variant="recessed"`、`Empty` | “这里可以输入、放入或滑动” |
+| **Z 0（画布）** | `bg-background` | 页面背景 | 退后的中性舞台 |
+| **Z +1（抬升卡片）** | `shadow-card`（顶部 1px 高光 + 接触影 + 柔环境影） | `Card` | 清晰内容分组 |
+| **Z +2（实体控件）** | `bg-tactile-primary` + `shadow-primary` / `bg-tactile-surface` + `shadow-raised`；按下 `translate-y-px` + `shadow-pressed` | `Button`、`SelectTrigger`、`Switch` 滑块、激活 `TabsTrigger`、`Kbd` | “这里可以按下去”，提供物理回弹感 |
+| **Z +3（浮层）** | `shadow-overlay` / `shadow-modal` + 顶部边缘高光 | `Popover`、`DropdownMenu`、`SelectContent`、`Dialog`、`Sheet`、`Toaster` | 悬浮于主流程之上的临时上下文 |
 
-## 3. 组件行为与交互
+## 3. 形状、尺寸与去谷歌化细节
 
-| 项 | 默认（shadcn） | `@slzx1` 规则 | 理由 |
+| 项 | 默认（shadcn / M3） | `@slzx1` 规则 | 理由 |
 |---|---|---|---|
-| 按钮加载态 | 业务代码手写 Spinner | `Button` 内置 `loading` 属性：自动展示 `<Spinner />`、禁用点击、设 `aria-busy="true"` | 防止重复提交，交互一致 |
-| 按钮层级 | 仅 `default / secondary / outline / ghost / destructive` | 新增 `tonal`（M3 柔和主色）和 `destructive-soft`；**每个局部操作区最多 1 个 `default`（Primary）按钮** | 清晰主次，避免满屏实心按钮 |
-| 危险操作 | 红色按钮直接触发 | 不可逆操作用 `Dialog` 二次确认（实心 `destructive` 在右）；可逆操作直接执行 + 带「撤销」按钮的 Toast | 防误操作且不打断流畅度 |
-| Dialog / Sheet 按钮顺序 | 未约定 | 取消/次操作在左，主操作/确认在右（移动端堆叠时主操作在上） | 符合桌面端阅读终结动线 |
-| Select 弹层定位 | `position="item-aligned"` | 默认 `position="popper"` + `sideOffset={6}` | 列表位置可预测，不遮挡触发器 |
-| Tooltip 延迟 | `delayDuration={0}` | 全局默认 `300ms` | 鼠标路过不闪烁 |
-| 任意值禁用 | 允许 `p-[13px]`、`#hex` | 业务与组件禁止任意像素/色值，只能用 `globals.css` 声明的语义 Token | 保证主题切换和全局调整一次生效 |
+| 控件默认高度 | `h-8`（32px） | 默认 `h-9`（36px）；`xs 28 / sm 32 / lg 40` | 通用工具软件最佳触控与阅读比例 |
+| 语义圆角 | 任意 `calc()` 或全圆胶囊 | `rounded-control`（6px）/ `rounded-card`（8px）/ `rounded-overlay`（12px）/ `rounded-full`（仅开关与头像） | 层级越高越圆，消灭魔法像素值 |
+| Badge 造型 | 粉彩全圆胶囊 | `rounded-control`（6px）+ 语义细边框 | 克制精致，去掉 Material You 胶囊感 |
+| Tooltip | 带尖角箭头、`bg-foreground` | 无箭头、`bg-inverse-surface`、全局 300ms 延迟 | 轻盈克制、鼠标路过不闪烁 |
+| Select vs Input | 外观几乎一致 | `Input` 内凹（可输入），`SelectTrigger` 抬升（可点选） | 靠纵深一眼区分“填”与“选”，无需文字提示 |
 
-## 4. 动效（M3 分类 × Motion）
+## 4. 交互与防误操作
 
-| 项 | 默认 | `@slzx1` 规则 | 理由 |
-|---|---|---|---|
-| 三档时长 | 散落 `duration-100/200/300` | 仅用 `fast`（150ms）/ `base`（250ms）/ `slow`（400ms）；退场 = 进场 × `0.7` | 节奏统一，退场干净利落 |
-| 弹簧 vs 缓动 | 混用 | 位移/尺寸/布局用 `springs.*`（`visualDuration` 绑定三档时长）；透明度/颜色用 `fades.*`（M3 缓动）；hover/focus 直接用 CSS `duration-fast` | 弹簧解决中途打断折返，不滥用 JS 动效 |
-| 高度展开收起 | 弹性过冲 | 必须用 `springs.*Flat`（`bounce: 0`），避免下方内容抖动 | 克制、不晕眩 |
-| 减弱动效 | 各自处理 | 根部挂载 `<MotionProvider>`（`reducedMotion="user"`）+ CSS `@media (prefers-reduced-motion: reduce)`，保留淡入淡出、关闭位移缩放 | 无障碍硬要求 |
-
-## 5. 必查三态
-
-| 场景 | 规则 |
+| 项 | 规则 |
 |---|---|
-| 加载中 | 按钮用 `loading`；区块用近似真实布局的 `<Skeleton />`，避免纯白屏或满屏转圈 |
-| 空数据 | 使用 `<Empty>`：说明当前为何为空 + 给出 1 个明确的下一步主操作 |
-| 失败报错 | 表单项用 `aria-invalid` + `<FieldError>`；区块加载失败给出友好原因 +「重试」按钮 |
+| 按钮层级 | 每个局部区域最多 1 个 Primary（`default`）；Dialog / Sheet 内取消在左、主操作在右 |
+| 按钮加载态 | 使用 `Button loading`，自动展示 `<Spinner />`、禁用点击、设 `aria-busy="true"` |
+| 危险操作 | 不可逆操作用 `Dialog` 二次确认（`destructive`）；可逆操作立即执行 + 带「撤销」的 Toast |
+| 唯一入口原则 | 同一作用域内同一意图只保留一个明确入口，禁止重复摆设同类控件 |
+| 克制文案原则 | 能用视觉纵深、图标、颜色和状态表达清楚的信息，不加补充说明文字 |
+
+## 5. 动效（M3 分类 × Motion）
+
+| 项 | 规则 |
+|---|---|
+| 三档时长 | 仅用 `fast`（150ms）/ `base`（250ms）/ `slow`（400ms）；退场 = 进场 × `0.7` |
+| 物理 vs 缓动 | 位移/尺寸/布局用 `springs.*`（可中途打断折返）；透明度/颜色用 `fades.*`（M3 缓动）；hover/按下用 CSS `duration-fast` |
+| 高度展开 | 必须用 `springs.*Flat`（`bounce: 0`），避免下方内容抖动 |
+| 减弱动效 | 根部 `<MotionProvider>`（`reducedMotion="user"`）+ CSS 媒体查询，保留淡入淡出、关闭位移缩放 |
+
+## 6. 必查三态
+
+- **Loading**：按钮用 `loading`，区块用近似布局的 `<Skeleton />`。
+- **Empty**：`<Empty>`（凹槽容器 + 抬升图标 + 1 个明确主操作）。
+- **Error**：表单项 `aria-invalid` + `<FieldError>`；区块失败给简短原因 +「重试」。

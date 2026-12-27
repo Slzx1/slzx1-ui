@@ -8,8 +8,13 @@ const cardVariants = cva(
   {
     variants: {
       variant: {
-        default: "border border-border bg-card",
-        tonal: "border border-transparent bg-surface-container",
+        /** Z = +1: Top-lit raised card with specular highlight + contact shadow */
+        default: "border border-border/90 bg-card shadow-card",
+        /** Z = -1: Recessed well for nested groups or secondary wells */
+        recessed: "border border-border/80 bg-surface-container-low shadow-well",
+        /** Flat tonal block */
+        tonal: "border border-border/60 bg-surface-container",
+        /** Minimal hairline outline */
         outlined: "border border-outline-variant bg-transparent",
       },
     },
@@ -42,7 +47,7 @@ function CardHeader({ className, ...props }: React.ComponentProps<"div">) {
     <div
       data-slot="card-header"
       className={cn(
-        "group/card-header @container/card-header grid auto-rows-min items-start gap-1.5 rounded-t-card px-(--card-spacing) has-data-[slot=card-action]:grid-cols-[1fr_auto] has-data-[slot=card-description]:grid-rows-[auto_auto] [.border-b]:pb-(--card-spacing)",
+        "group/card-header @container/card-header grid auto-rows-min items-start gap-1 rounded-t-card px-(--card-spacing) has-data-[slot=card-action]:grid-cols-[1fr_auto] has-data-[slot=card-description]:grid-rows-[auto_auto] [.border-b]:pb-(--card-spacing)",
         className
       )}
       {...props}
@@ -55,7 +60,7 @@ function CardTitle({ className, ...props }: React.ComponentProps<"div">) {
     <div
       data-slot="card-title"
       className={cn(
-        "font-heading text-base leading-snug font-medium tracking-tight group-data-[size=sm]/card:text-sm",
+        "font-heading text-sm leading-snug font-semibold tracking-tight group-data-[size=sm]/card:text-sm",
         className
       )}
       {...props}
@@ -67,7 +72,7 @@ function CardDescription({ className, ...props }: React.ComponentProps<"div">) {
   return (
     <div
       data-slot="card-description"
-      className={cn("text-sm text-muted-foreground", className)}
+      className={cn("text-xs text-muted-foreground", className)}
       {...props}
     />
   )
@@ -101,7 +106,7 @@ function CardFooter({ className, ...props }: React.ComponentProps<"div">) {
     <div
       data-slot="card-footer"
       className={cn(
-        "flex items-center gap-2 rounded-b-card border-t border-border bg-muted/40 px-(--card-spacing) py-3.5",
+        "flex items-center gap-2 rounded-b-card border-t border-border bg-surface-container-low/70 px-(--card-spacing) py-3.5",
         className
       )}
       {...props}

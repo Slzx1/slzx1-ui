@@ -32,7 +32,7 @@ interface SeedThemeContextValue extends SeedThemeState {
   reset: () => void
 }
 
-const DEFAULT_STATE: SeedThemeState = { seed: null, variant: "tonal-spot" }
+const DEFAULT_STATE: SeedThemeState = { seed: null, variant: "crisp" }
 const SeedThemeContext = React.createContext<SeedThemeContextValue | null>(null)
 
 // Tiny external store so localStorage hydration is SSR-safe without setState in useEffect.

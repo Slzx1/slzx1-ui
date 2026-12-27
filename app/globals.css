@@ -1,14 +1,12 @@
 /*
- * slzx1-ui · Foundations
+ * slzx1-ui · Foundations (Tactile 2.5D · Top-Down Light Model)
  *
- * Layers:
- *   theme.css (GENERATED)  → raw semantic color values from one seed color
- *   @theme inline (below)  → exposes them as Tailwind utilities (bg-card, text-muted-foreground…)
- *   @theme (below)         → non-color foundations: radius, shadow, easing, fonts
- *   @utility (below)       → motion duration utilities
- *
- * Rule: components may only use these tokens. No arbitrary values
- * (`p-[13px]`, `#hex`, `rounded-[7px]`) — `npm run audit` enforces it.
+ * Depth planes (Z-axis) communicate affordance without explanatory text:
+ *   Z = -1  Recessed well   → .surface-well   (inputs, tracks, code slots)
+ *   Z =  0  Canvas          → bg-background   (clean neutral backdrop)
+ *   Z = +1  Raised card     → .surface-card   (top specular highlight + soft contact shadow)
+ *   Z = +2  Tactile control → .surface-control / .surface-control-primary (presses down physically)
+ *   Z = +3  Floating layer  → .surface-overlay / .surface-modal (popover, menu, dialog, sheet)
  */
 @import "tailwindcss";
 @import "tw-animate-css";
@@ -17,7 +15,28 @@
 
 @custom-variant dark (&:is(.dark *));
 
-/* ── Colors (generated values → utilities) ─────────────────────────── */
+/* ── Lighting constants (top-down light source) ────────────────────── */
+:root {
+  --rim-light: rgba(255, 255, 255, 0.9);
+  --rim-control: rgba(255, 255, 255, 0.28);
+  --rim-well-bottom: rgba(255, 255, 255, 0.75);
+  --well-inset: rgba(15, 23, 42, 0.07);
+  --edge-contact: rgba(15, 23, 42, 0.08);
+  --edge-ambient: rgba(15, 23, 42, 0.06);
+  --edge-modal: rgba(15, 23, 42, 0.16);
+}
+
+.dark {
+  --rim-light: rgba(255, 255, 255, 0.08);
+  --rim-control: rgba(255, 255, 255, 0.22);
+  --rim-well-bottom: rgba(255, 255, 255, 0.06);
+  --well-inset: rgba(0, 0, 0, 0.45);
+  --edge-contact: rgba(0, 0, 0, 0.5);
+  --edge-ambient: rgba(0, 0, 0, 0.38);
+  --edge-modal: rgba(0, 0, 0, 0.65);
+}
+
+/* ── Colors (generated values → Tailwind utilities) ────────────────── */
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
@@ -26,6 +45,8 @@
   --color-popover: var(--popover);
   --color-popover-foreground: var(--popover-foreground);
   --color-primary: var(--primary);
+  --color-primary-top: var(--primary-top);
+  --color-primary-bottom: var(--primary-bottom);
   --color-primary-foreground: var(--primary-foreground);
   --color-secondary: var(--secondary);
   --color-secondary-foreground: var(--secondary-foreground);
@@ -52,7 +73,7 @@
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-ring: var(--sidebar-ring);
 
-  /* M3 extended roles */
+  /* Extended surface & container roles */
   --color-surface: var(--surface);
   --color-surface-dim: var(--surface-dim);
   --color-surface-bright: var(--surface-bright);
@@ -76,7 +97,7 @@
   --color-inverse-primary: var(--inverse-primary);
   --color-scrim: var(--scrim);
 
-  /* Status (harmonized toward the seed) */
+  /* Harmonized status colors */
   --color-success: var(--success);
   --color-success-foreground: var(--success-foreground);
   --color-success-container: var(--success-container);
@@ -90,27 +111,60 @@
   --color-info-container: var(--info-container);
   --color-info-container-foreground: var(--info-container-foreground);
 
-  /* Fonts: Geist for Latin, system CJK fallbacks for Chinese */
+  /* Fonts: Geist for Latin, clean CJK system stack */
   --font-sans: var(--font-geist), "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", system-ui, sans-serif;
   --font-heading: var(--font-sans);
   --font-mono: var(--font-geist-mono), ui-monospace, "SFMono-Regular", Menlo, monospace;
 
-  /* Elevation: soft, low-opacity, layered. Only for floating layers —
-     cards are separated by tonal surfaces, not shadows. */
+  /* ── 2.5D Tactile Depth Shadows ────────────────────────────────── */
+  /* Z = -1: Recessed well (inputs, slider/tab/switch tracks) */
+  --shadow-well:
+    inset 0 1px 2px var(--well-inset),
+    0 1px 0 var(--rim-well-bottom);
+
+  /* Z = +1: Raised card (top specular rim + tight contact + soft ambient) */
+  --shadow-card:
+    inset 0 1px 0 var(--rim-light),
+    0 1px 2px var(--edge-contact),
+    0 4px 12px -2px var(--edge-ambient);
+
+  /* Z = +2: Raised control cap (outline/secondary buttons, switch thumb, active tab) */
   --shadow-raised:
-    0 1px 2px color-mix(in oklab, var(--shadow-color) 6%, transparent),
-    0 1px 3px color-mix(in oklab, var(--shadow-color) 4%, transparent);
+    inset 0 1px 0 var(--rim-light),
+    0 1px 1px var(--edge-contact),
+    0 2px 4px -1px var(--edge-ambient);
+
+  /* Z = +2: Primary tactile button (specular highlight + subtle colored ground glow) */
+  --shadow-primary:
+    inset 0 1px 0 var(--rim-control),
+    0 1px 2px color-mix(in oklab, var(--primary-bottom) 42%, transparent),
+    0 3px 8px -2px color-mix(in oklab, var(--primary) 34%, transparent);
+
+  /* Z = +2: Destructive tactile button */
+  --shadow-destructive:
+    inset 0 1px 0 var(--rim-control),
+    0 1px 2px color-mix(in oklab, var(--destructive) 42%, transparent),
+    0 3px 8px -2px color-mix(in oklab, var(--destructive) 30%, transparent);
+
+  /* Pressed state: shadow collapses flush */
+  --shadow-pressed:
+    inset 0 1px 2px var(--well-inset);
+
+  /* Z = +3: Floating overlay (popover, dropdown, select, toast) */
   --shadow-overlay:
-    0 2px 4px color-mix(in oklab, var(--shadow-color) 4%, transparent),
-    0 8px 20px color-mix(in oklab, var(--shadow-color) 8%, transparent);
+    inset 0 1px 0 var(--rim-light),
+    0 2px 4px var(--edge-contact),
+    0 10px 26px -4px var(--edge-modal);
+
+  /* Z = +3: Modal (dialog, sheet) */
   --shadow-modal:
-    0 4px 8px color-mix(in oklab, var(--shadow-color) 6%, transparent),
-    0 16px 40px color-mix(in oklab, var(--shadow-color) 14%, transparent);
+    inset 0 1px 0 var(--rim-light),
+    0 6px 12px -2px var(--edge-contact),
+    0 22px 48px -8px var(--edge-modal);
 }
 
 /* ── Shape · Motion (fixed foundations) ────────────────────────────── */
 @theme {
-  /* Radius scale (keeps stock shadcn components consistent) */
   --radius: 8px;
   --radius-sm: 4px;
   --radius-md: 6px;
@@ -120,25 +174,22 @@
   --radius-3xl: 20px;
   --radius-4xl: 24px;
 
-  /* Semantic radius — USE THESE in components:
-     rounded-control (buttons, inputs, menu items) · rounded-card · rounded-overlay (popover, dialog, sheet) */
+  /* Semantic radius — USE THESE in components */
   --radius-control: 6px;
   --radius-card: 8px;
   --radius-overlay: 12px;
 
-  /* Easing (M3-derived) → ease-standard, ease-emphasized-decelerate … */
+  /* Easing (M3-derived) */
   --ease-standard: cubic-bezier(0.2, 0, 0, 1);
   --ease-emphasized-decelerate: cubic-bezier(0.05, 0.7, 0.1, 1);
   --ease-emphasized-accelerate: cubic-bezier(0.3, 0, 0.8, 0.15);
 
-  /* Durations — mirrored in lib/motion.ts (seconds there) */
+  /* Durations — mirrored in lib/motion.ts */
   --duration-fast: 150ms;
   --duration-base: 250ms;
   --duration-slow: 400ms;
 }
 
-/* duration-fast / duration-base / duration-slow — work for both CSS
-   transitions and tw-animate-css enter/exit animations. */
 @utility duration-fast {
   --tw-duration: var(--duration-fast);
   transition-duration: var(--duration-fast);
@@ -150,6 +201,17 @@
 @utility duration-slow {
   --tw-duration: var(--duration-slow);
   transition-duration: var(--duration-slow);
+}
+
+/* Tactile 2.5D top-lit surface fills */
+@utility bg-tactile-primary {
+  background-image: linear-gradient(180deg, var(--primary-top) 0%, var(--primary) 55%, var(--primary-bottom) 100%);
+}
+@utility bg-tactile-surface {
+  background-image: linear-gradient(180deg, var(--surface-bright) 0%, var(--card) 100%);
+}
+@utility bg-tactile-destructive {
+  background-image: linear-gradient(180deg, color-mix(in oklab, var(--destructive) 88%, white) 0%, var(--destructive) 100%);
 }
 
 @layer base {
@@ -169,8 +231,7 @@
   }
 }
 
-/* Reduced motion: keep fades (they aid comprehension), drop movement.
-   Motion-library animations are handled by <MotionProvider reducedMotion="user">. */
+/* Reduced motion: keep opacity fades, drop transforms & movement. */
 @media (prefers-reduced-motion: reduce) {
   *,
   ::before,

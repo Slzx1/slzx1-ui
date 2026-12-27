@@ -36,7 +36,7 @@ export function SharedPillGroup<T extends string>({
       <div
         role="tablist"
         className={cn(
-          "inline-flex items-center gap-0.5 rounded-card bg-surface-container p-1",
+          "inline-flex items-center gap-0.5 rounded-card border border-border/70 bg-surface-container p-1 shadow-well",
           className
         )}
       >
@@ -50,7 +50,7 @@ export function SharedPillGroup<T extends string>({
               aria-selected={active}
               onClick={() => onValueChange(opt.value)}
               className={cn(
-                "relative inline-flex h-8 items-center justify-center rounded-control px-3 text-sm font-medium transition-colors duration-fast focus-visible:ring-3 focus-visible:ring-ring/40 focus-visible:outline-none",
+                "relative inline-flex h-8 items-center justify-center rounded-control px-3 text-sm font-medium transition-colors duration-fast focus-visible:ring-3 focus-visible:ring-ring/35 focus-visible:outline-none",
                 active
                   ? "text-foreground"
                   : "text-muted-foreground hover:text-foreground"
@@ -60,7 +60,7 @@ export function SharedPillGroup<T extends string>({
                 <motion.span
                   layoutId={pillId}
                   transition={springs.baseFlat}
-                  className="absolute inset-0 rounded-control bg-card shadow-raised"
+                  className="absolute inset-0 rounded-control border border-border/70 bg-tactile-surface shadow-raised"
                 />
               )}
               <span className="relative z-10 flex items-center gap-1.5">
